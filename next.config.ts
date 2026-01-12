@@ -1,9 +1,18 @@
-import type { NextConfig } from "next";
-
-const nextConfig: NextConfig = {
-  /* config options here */
-  reactCompiler: true,
+/** @type {import('next').NextConfig} */
+const nextConfig = {
   reactStrictMode: true,
-};
+  swcMinify: true,
+  images: {
+    domains: [
+      'images.unsplash.com',
+      'randomuser.me',
+      'a0.muscache.com',
+      'links.papareact.com',
+    ],
+  },
+  env: {
+    NEXT_PUBLIC_RAPID_API_KEY: process.env.NEXT_PUBLIC_RAPID_API_KEY,
+  },
+}
 
-export default nextConfig;
+module.exports = nextConfig
